@@ -2,6 +2,7 @@ import { useNavigate, useOutletContext } from 'react-router-dom'
 import useGetPriceString from '../hooks/useGetPriceString'
 import Heading from '../components/Heading'
 import NavigationButtons from '../components/NavigationButtons';
+import { getPlanPrice } from '../utils/calculateTotal';
 
 export default function Page4() {
 
@@ -25,6 +26,7 @@ export default function Page4() {
    const { priceString } = useGetPriceString()
 
    let service = ""
+   let serviceString = ""
    let serviceNum
    let addonNum = []
    let monthYear = ""
@@ -43,10 +45,10 @@ export default function Page4() {
    }
 
    if (isYearly) {
-      service = service + " (Yearly)"
+      serviceString = service + " (Yearly)"
       monthYear = "/yr"
    } else {
-      service = service + " (Monthly)"
+      serviceString = service + " (Monthly)"
       monthYear = "/mo"
    }
 
@@ -64,8 +66,9 @@ export default function Page4() {
    }
 
    let sum = 0
-   let serviceCost = Number(priceString(serviceNum, "service", true))
+   let serviceCost = getPlanPrice(service, isYearly)
    let addonCost = 0
+
 
    for (const item of addonNum) {
       let cost = priceString(item, "addon", true)
@@ -86,7 +89,7 @@ export default function Page4() {
             <div className="finish-container-blue">
                <div className="finish-service">
                   <div className="finish-service-text">
-                     <span className="service">{service}</span>
+                     <span className="service">{serviceString}</span>
                      <span
                         className="change"
                         onClick={() => navigate("/step-2")}
