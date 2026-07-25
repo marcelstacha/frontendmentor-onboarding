@@ -1,6 +1,4 @@
-import { describe, test, expect } from "vitest"
 import { getPlanPrice } from "./calculateTotal"
-
 
 describe("Preisberechnung Pläne monatlich", function () {
    test("Arcade", function () {
