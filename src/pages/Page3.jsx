@@ -37,21 +37,21 @@ export default function Page3() {
                text="Access to multiplayer games"
                handler={onlineHandler}
                isChecked={isOnline}
-               i="0"
+               addon="Online"
             />
             <AddonButton
                heading="Larger storage"
                text="Extra 1TB of cloud save"
                handler={storageHandler}
                isChecked={isStorage}
-               i="1"
+               addon="Storage"
             />
             <AddonButton
                heading="Customizable Profile"
                text="Custom theme on your profile"
                handler={customHandler}
                isChecked={isCustom}
-               i="2"
+               addon="Custom"
             />
 
          </div>

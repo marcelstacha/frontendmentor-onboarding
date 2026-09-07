@@ -1,5 +1,6 @@
-import { NavLink } from "react-router-dom";
+
 import PropTypes from 'prop-types';
+import { useNavigate } from "react-router-dom";
 
 NavigationButtons.propTypes = {
    index: PropTypes.number.isRequired,
@@ -7,6 +8,8 @@ NavigationButtons.propTypes = {
 };
 
 export default function NavigationButtons({ index, nextHandler = null }) {
+
+   const navigate = useNavigate();
 
    index = Number(index)
    let linkPrev = null
@@ -26,23 +29,22 @@ export default function NavigationButtons({ index, nextHandler = null }) {
          break
    }
 
-   console.log(index, linkPrev, linkNext)
-
    return (<>
       <div className="button-container">
          {(index != 1) &&
-            <NavLink to={`/step-${linkPrev}`}>
-               <button className="back">
-                  Go Back
-               </button>
-            </NavLink>
+
+            <button className="back"
+               onClick={() => navigate(`/step-${linkPrev}`)}>
+               Go Back
+            </button>
+
          }
          {nextHandler == null && index != 1 ?
-            <NavLink to={`${index != 4 ? `/step-${linkNext}` : "/success"}`}>
-               <button className={index == 4 ? "confirm-button" : null}>
-                  {(index != 4) ? "Next Step" : "Confirm"}
-               </button>
-            </NavLink>
+            <button className={index == 4 ? "confirm-button" : null}
+               onClick={() => navigate(index != 4 ? `/step-${linkNext}` : "/success")}
+            >
+               {(index != 4) ? "Next Step" : "Confirm"}
+            </button>
             :
             <button onClick={nextHandler}>
                Next Step

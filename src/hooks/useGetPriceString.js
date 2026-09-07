@@ -1,26 +1,22 @@
 import { useOutletContext } from 'react-router-dom';
+import { PLAN_PRICES, ADDON_PRICES } from '../utils/prices';
 
 export default function useGetPriceString() {
 
-   const {
-      isYearly,
-      prices,
-      pricesText,
-      addonPrices
-   } = useOutletContext()
+   const { isYearly } = useOutletContext()
 
-   function priceString(num, type, pure = false) {
+   function priceString(plan, type, pure = false) {
       if (pure) {
          if (type == "service") {
-            return `${isYearly ? (prices[num] * 10) : prices[num]}`
+            return `${isYearly ? (PLAN_PRICES[plan].yearly) : PLAN_PRICES[plan].monthly}`
          } else if (type == "addon") {
-            return `${isYearly ? (addonPrices[num] * 10) : addonPrices[num]}`
+            return `${isYearly ? (ADDON_PRICES[plan].yearly) : ADDON_PRICES[plan].monthly}`
          }
       } else {
          if (type == "service") {
-            return `$${isYearly ? (prices[num] * 10) + pricesText[1] : prices[num] + pricesText[0]}`
+            return `$${isYearly ? (PLAN_PRICES[plan].yearly) + "/yr" : PLAN_PRICES[plan].monthly + "/mo"}`
          } else if (type == "addon") {
-            return `$${isYearly ? (addonPrices[num] * 10) + pricesText[1] : addonPrices[num] + pricesText[0]}`
+            return `$${isYearly ? (ADDON_PRICES[plan].yearly) + "/yr" : ADDON_PRICES[plan].monthly + "/mo"}`
          }
       }
    }

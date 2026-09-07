@@ -21,12 +21,6 @@
    --graytransparent:rgba(0,0,0,0.17);
 }
 
-*{
-   -webkit-user-select: none;
-   -moz-user-select: -moz-none;
-   -ms-user-select: none;
-   user-select: none;
-}
 
 main{
    display:flex;
@@ -517,9 +511,6 @@ label{
 }
 
 
-
-/*------------------------------------------------------------------------------------------*/
-/* The switch - the box around the slider */
 .switch {
    position: relative;
    display: inline-block;
@@ -527,14 +518,19 @@ label{
    height: 1rem;
 }
 
- /* Hide default HTML checkbox */
-.switch input {
-   opacity: 0;
-   width: 0;
-   height: 0;
+
+.switch input, .checkbox-wrapper input[type="checkbox"] {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   padding: 0;
+   margin: -1px;
+   overflow: hidden;
+   clip: rect(0, 0, 0, 0);
+   white-space: nowrap;
+   border-width: 0;
 }
 
-/* The slider */
 .slider {
    position: absolute;
    cursor: pointer;
@@ -619,10 +615,6 @@ input:checked + .slider:before {
 .checkbox-wrapper label {
    display: inline-block;
    cursor: pointer;
-}
-.checkbox-wrapper input[type="checkbox"] {
-   display: none;
-   visibility: hidden;
 }
 
 .checkbox-wrapper input[type="checkbox"]:checked + .cbx {

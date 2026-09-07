@@ -4,8 +4,11 @@ import { useNavigate } from "react-router-dom"
 
 import LayoutStepList from "../components/LayoutStepList"
 
-export default function Layout() {
+const prices = [9, 12, 15]
+const addonPrices = [1, 2, 2]
+const pricesText = ["/mo", "/yr"]
 
+export default function Layout() {
    //1
    const [mail, setMail] = useState("")
    const [phone, setPhone] = useState("")
@@ -13,9 +16,7 @@ export default function Layout() {
    const [isValid, setIsValid] = useState([false, false, false])
 
    // 2
-   const [isArcade, setIsArcade] = useState(true)
-   const [isAdvanced, setIsAdvanced] = useState(false)
-   const [isPro, setIsPro] = useState(false)
+   const [plan, setPlan] = useState("Arcade")
    const [isYearly, setIsYearly] = useState(false)
 
    // 3
@@ -23,12 +24,9 @@ export default function Layout() {
    const [isStorage, setIsStorage] = useState(false)
    const [isCustom, setIsCustom] = useState(false)
 
-   const prices = [9, 12, 15]
-   const addonPrices = [1, 2, 2]
-   const pricesText = ["/mo", "/yr"]
-
    const navigate = useNavigate();
    const location = useLocation();
+
    let activeStep = parseInt(location.pathname.split('/')[1].replace('step-', ''), 10);
 
    if (location.pathname == "/success") {
@@ -38,10 +36,10 @@ export default function Layout() {
    }
 
    useEffect(() => {
-      if (activeStep != 1 && isValid.includes(false)) {
+      if (activeStep != 1 && location.pathname !== "/success" && isValid.includes(false)) {
          navigate("/step-1")
       }
-   }, [activeStep, isValid, navigate])
+   }, [activeStep, isValid, navigate, location.pathname])
 
    return (<>
       <main>
@@ -59,9 +57,7 @@ export default function Layout() {
                phone, setPhone,
                isValid, setIsValid,
 
-               isArcade, setIsArcade,
-               isAdvanced, setIsAdvanced,
-               isPro, setIsPro,
+               plan, setPlan,
                isYearly, setIsYearly,
 
                isOnline, setIsOnline,

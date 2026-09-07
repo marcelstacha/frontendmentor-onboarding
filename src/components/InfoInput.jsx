@@ -3,12 +3,12 @@ import { useOutletContext } from "react-router-dom"
 import PropTypes from 'prop-types';
 
 InfoInput.propTypes = {
-   htmlFor: PropTypes.string.isRequired,
+   id: PropTypes.string.isRequired,
    checked: PropTypes.arrayOf(PropTypes.bool).isRequired,
    setChecked: PropTypes.func.isRequired
 };
 
-export default function InfoInput({ htmlFor, checked, setChecked }) {
+export default function InfoInput({ id, checked, setChecked }) {
 
    const {
       mail,
@@ -24,34 +24,36 @@ export default function InfoInput({ htmlFor, checked, setChecked }) {
    let fn
    let label
    let inputMode
+   let inputType
    let index
 
-   switch (htmlFor) {
+   switch (id) {
       case "name":
          value = name
          fn = setName
          label = "Name"
+         inputType = "text"
          index = 0
          break
       case "mail":
          value = mail
          fn = setMail
          label = "Email Address"
+         inputType = "email"
          index = 1
          break
       case "phone":
          value = phone
          fn = setPhone
          label = "Phone Number"
+         inputType = "tel"
          inputMode = "numeric"
          index = 2
    }
 
-   console.log(checked, isValid[index], value, value.length)
-
    return (<>
       <span className="block">
-         <label htmlFor={htmlFor} className="label">
+         <label htmlFor={id} className="label">
             <span>{label}</span>
             <span className={checked[index] == true && isValid[index] == false ? "error-inline" : ""}>
                {checked[index] == true && isValid[index] == false &&
@@ -61,7 +63,8 @@ export default function InfoInput({ htmlFor, checked, setChecked }) {
          <input
             className={checked[index] == true && isValid[index] == false ? "invalid" : ""}
             placeholder={`Enter your ${label.toLowerCase()}`}
-            id={htmlFor}
+            id={id}
+            type={inputType}
             value={value || ""}
             onChange={(e) => {
 

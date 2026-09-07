@@ -78,8 +78,6 @@ export default function Page1() {
 
       setIsValid(newArr)
 
-      console.log(isNameValid)
-
       return newArr
    }
 
@@ -90,17 +88,17 @@ export default function Page1() {
             <p className="info-secondary">Please provide your name, email address, and phone number.</p>
          </span>
          <InfoInput
-            htmlFor="name"
+            id="name"
             checked={checked}
             setChecked={setChecked}
          />
          <InfoInput
-            htmlFor="mail"
+            id="mail"
             checked={checked}
             setChecked={setChecked}
          />
          <InfoInput
-            htmlFor="phone"
+            id="phone"
             checked={checked}
             setChecked={setChecked}
          />

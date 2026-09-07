@@ -6,71 +6,44 @@ import { getPlanPrice } from '../utils/calculateTotal';
 
 export default function Page4() {
 
-   const {
-      isArcade,
-      isAdvanced,
-      isPro,
-
-      isOnline,
-      isStorage,
-      isCustom,
-
-      isYearly,
-
-   } = useOutletContext()
+   const { plan, isYearly, isOnline, isStorage, isCustom } = useOutletContext()
 
    const navigate = useNavigate()
 
-   const addons = []
-
    const { priceString } = useGetPriceString()
 
-   let service = ""
    let serviceString = ""
-   let serviceNum
-   let addonNum = []
+   let addonNames = []
+   let addons = []
    let monthYear = ""
 
-   if (isArcade) service = "Arcade"
-   if (isAdvanced) service = "Advanced"
-   if (isPro) service = "Pro"
-
-   switch (service) {
-      case ("Arcade"): serviceNum = 0
-         break
-      case ("Advanced"): serviceNum = 1
-         break
-      case ("Pro"): serviceNum = 2
-         break
-   }
-
    if (isYearly) {
-      serviceString = service + " (Yearly)"
+      serviceString = plan + " (Yearly)"
       monthYear = "/yr"
    } else {
-      serviceString = service + " (Monthly)"
+      serviceString = plan + " (Monthly)"
       monthYear = "/mo"
    }
 
    if (isOnline) {
-      addons.push("Online Service")
-      addonNum.push(0)
+      addonNames.push("Online Service")
+      addons.push("Online")
    }
    if (isStorage) {
-      addons.push("Larger Storage")
-      addonNum.push(1)
+      addonNames.push("Larger Storage")
+      addons.push("Storage")
    }
    if (isCustom) {
-      addons.push("Customizable Profile")
-      addonNum.push(2)
+      addonNames.push("Customizable Profile")
+      addons.push("Custom")
    }
 
    let sum = 0
-   let serviceCost = getPlanPrice(service, isYearly)
+   let serviceCost = getPlanPrice(plan, isYearly)
    let addonCost = 0
 
 
-   for (const item of addonNum) {
+   for (const item of addons) {
       let cost = priceString(item, "addon", true)
       addonCost = addonCost + Number(cost)
    }
@@ -98,7 +71,7 @@ export default function Page4() {
                      </span>
                   </div>
                   <div className="finish-service-price">
-                     {priceString(serviceNum, "service")}
+                     {priceString(plan, "service")}
                   </div>
                </div>
                <hr className="line"></hr>
@@ -109,13 +82,13 @@ export default function Page4() {
                         <span className="addon-text">No Add-ons</span>
                      </div>
                      :
-                     addons.map((item, index) => {
+                     addonNames.map((item, index) => {
                         return (
                            <div
                               className="addon-row"
                               key={index}>
                               <span className="addon-text">{item}</span>
-                              <span className="addon-price">+{priceString(addonNum[index], "addon")}</span>
+                              <span className="addon-price">+{priceString(addons[index], "addon")}</span>
                            </div>
                         );
                      })}

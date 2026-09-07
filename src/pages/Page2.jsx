@@ -5,51 +5,16 @@ import PlanButton from '../components/PlanButton';
 
 export default function Page2() {
 
-   const {
-      isArcade,
-      isAdvanced,
-      isPro,
-      isYearly,
-
-      setIsArcade,
-      setIsAdvanced,
-      setIsPro,
-      setIsYearly,
-   } = useOutletContext()
+   const { setPlan, isYearly, setIsYearly } = useOutletContext()
 
    const navigate = useNavigate()
 
-   let selected = isArcade + isAdvanced + isPro
-
    function clickHandler(type) {
-      switch (type) {
-         case "arcade":
-            setIsArcade(true)
-            setIsAdvanced(false)
-            setIsPro(false)
-            break
-         case "advanced":
-            setIsArcade(false)
-            setIsAdvanced(true)
-            setIsPro(false)
-            break
-         case "pro":
-            setIsArcade(false)
-            setIsAdvanced(false)
-            setIsPro(true)
-            break
-         default:
-            setIsArcade(false)
-            setIsAdvanced(false)
-            setIsPro(false)
-      }
+      setPlan(type)
    }
 
    function nextHandler() {
-      selected = isArcade + isAdvanced + isPro
-      if (selected == 1) {
-         navigate("/step-3")
-      }
+      navigate("/step-3")
    }
 
    return (<>
@@ -61,15 +26,15 @@ export default function Page2() {
 
          <div className="block-container">
             <PlanButton
-               plan="arcade"
+               planName="Arcade"
                clickHandler={clickHandler}
             />
             <PlanButton
-               plan="advanced"
+               planName="Advanced"
                clickHandler={clickHandler}
             />
             <PlanButton
-               plan="pro"
+               planName="Pro"
                clickHandler={clickHandler}
             />
          </div>

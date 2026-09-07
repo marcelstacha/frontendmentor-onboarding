@@ -4,10 +4,10 @@ import { motion } from "motion/react"
 
 export default function Page5() {
 
-   const { isArcade, isAdvanced, isPro, setMail, setPhone, setName, isValid, setIsArcade, setIsAdvanced, setIsPro, setIsOnline, setIsStorage, setIsCustom } = useOutletContext()
+   const { plan, setPlan, setMail, setPhone, setName, isValid, setIsOnline, setIsStorage, setIsCustom, setIsValid } = useOutletContext()
    const navigate = useNavigate()
-
-   const selected = isArcade + isAdvanced + isPro
+   const selected = plan == "Arcade" || plan == "Advanced" || plan == "Pro"
+   console.log("selected", selected)
 
    useEffect(() => {
       if (!selected || isValid.includes(false)) {
@@ -16,12 +16,11 @@ export default function Page5() {
          setMail("")
          setPhone("")
          setName("")
-         setIsArcade(false)
-         setIsAdvanced(false)
-         setIsPro(false)
+         setPlan("Arcade")
          setIsOnline(false)
          setIsStorage(false)
          setIsCustom(false)
+         setIsValid([false, false, false])
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
    }, [])

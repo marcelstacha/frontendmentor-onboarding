@@ -5,50 +5,28 @@ import { motion } from "motion/react"
 import PropTypes from 'prop-types';
 
 PlanButton.propTypes = {
-   plan: PropTypes.string.isRequired,
+   planName: PropTypes.string.isRequired,
    clickHandler: PropTypes.func.isRequired,
 };
 
-export default function PlanButton({ plan, clickHandler }) {
+export default function PlanButton({ planName, clickHandler }) {
 
-   const {
-      isArcade,
-      isAdvanced,
-      isPro,
-      isYearly,
-   } = useOutletContext()
-
+   const { plan, isYearly } = useOutletContext()
    const { priceString } = useGetPriceString()
 
+   const isSelected = plan === planName
    const free = "2 months free"
-   let check
-   let id = null
-   const display = plan[0].toUpperCase() + plan.slice(1);
 
-   switch (plan) {
-      case "arcade":
-         check = isArcade
-         id = 0
-         break
-      case "advanced":
-         check = isAdvanced
-         id = 1
-         break
-      case "pro":
-         check = isPro
-         id = 2
-         break
-   }
+   const display = planName[0].toUpperCase() + planName.slice(1);
 
    return (<>
-
       <div
-         className={`block-button ${check ? "selected" : ""}`}
-         onClick={() => clickHandler(plan)}
+         className={`block-button ${isSelected ? "selected" : ""}`}
+         onClick={() => clickHandler(planName)}
       >
          <motion.img
             className="block-button-icon"
-            src={`/icon-${plan}.svg`}
+            src={`/icon-${planName.toLowerCase()}.svg`}
             initial={{ opacity: 0, scale: 0 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{
@@ -57,7 +35,7 @@ export default function PlanButton({ plan, clickHandler }) {
          ></motion.img>
          <div className="block-description block-service-description">
             <span className="block-type">{display}</span>
-            <span className="price">{priceString(id, "service")}</span>
+            <span className="price">{priceString(planName, "service")}</span>
             <span className="months">{isYearly ? free : ""}</span>
          </div>
       </div>

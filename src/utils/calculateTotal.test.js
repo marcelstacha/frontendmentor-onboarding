@@ -1,38 +1,39 @@
 import { getPlanPrice } from "./calculateTotal"
+import { PLAN_PRICES } from "../utils/prices"
 
 describe("Preisberechnung Pläne monatlich", function () {
    test("Arcade", function () {
-      expect(getPlanPrice("Arcade", false)).toEqual(9)
+      expect(getPlanPrice("Arcade", false)).toEqual(PLAN_PRICES.Arcade.monthly)
    })
    test("Advanced", function () {
-      expect(getPlanPrice("Advanced", false)).toEqual(12)
+      expect(getPlanPrice("Advanced", false)).toEqual(PLAN_PRICES.Advanced.monthly)
    })
    test("Pro", function () {
-      expect(getPlanPrice("Pro", false)).toEqual(15)
+      expect(getPlanPrice("Pro", false)).toEqual(PLAN_PRICES.Pro.monthly)
    })
 })
 
 describe("Preisberechnung Pläne jährlich", function () {
    test("Arcade", function () {
-      expect(getPlanPrice("Arcade", true)).toEqual(90)
+      expect(getPlanPrice("Arcade", true)).toEqual(PLAN_PRICES.Arcade.yearly)
    })
    test("Advanced", function () {
-      expect(getPlanPrice("Advanced", true)).toEqual(120)
+      expect(getPlanPrice("Advanced", true)).toEqual(PLAN_PRICES.Advanced.yearly)
    })
    test("Pro", function () {
-      expect(getPlanPrice("Pro", true)).toEqual(150)
+      expect(getPlanPrice("Pro", true)).toEqual(PLAN_PRICES.Pro.yearly)
    })
 })
 
 describe("Randfälle Pläne Standardwerte", function () {
    test("Arcade und nicht jährlich oder monatlich", function () {
-      expect(getPlanPrice("Arcade", null)).toEqual(9)
+      expect(getPlanPrice("Arcade", null)).toEqual(PLAN_PRICES.Arcade.monthly)
    })
    test("Advanced und nicht jährlich oder monatlich", function () {
-      expect(getPlanPrice("Advanced", null)).toEqual(12)
+      expect(getPlanPrice("Advanced", null)).toEqual(PLAN_PRICES.Advanced.monthly)
    })
    test("Pro und nicht jährlich oder monatlich", function () {
-      expect(getPlanPrice("Pro", null)).toEqual(15)
+      expect(getPlanPrice("Pro", null)).toEqual(PLAN_PRICES.Pro.monthly)
    })
 
    test("Kein Plan monatlich", function () {
