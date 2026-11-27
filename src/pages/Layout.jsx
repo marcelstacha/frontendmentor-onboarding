@@ -1,72 +1,74 @@
-import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect, useState } from 'react';
-import { useNavigate } from "react-router-dom"
+import { useEffect, useState } from "react";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 
-import LayoutStepList from "../components/LayoutStepList"
-
-const prices = [9, 12, 15]
-const addonPrices = [1, 2, 2]
-const pricesText = ["/mo", "/yr"]
+import LayoutStepList from "../components/LayoutStepList";
 
 export default function Layout() {
    //1
-   const [mail, setMail] = useState("")
-   const [phone, setPhone] = useState("")
-   const [name, setName] = useState("")
-   const [isValid, setIsValid] = useState([false, false, false])
+   const [mail, setMail] = useState("");
+   const [phone, setPhone] = useState("");
+   const [name, setName] = useState("");
+   const [isValid, setIsValid] = useState([false, false, false]);
 
    // 2
-   const [plan, setPlan] = useState("Arcade")
-   const [isYearly, setIsYearly] = useState(false)
+   const [plan, setPlan] = useState("Arcade");
+   const [isYearly, setIsYearly] = useState(false);
 
    // 3
-   const [isOnline, setIsOnline] = useState(false)
-   const [isStorage, setIsStorage] = useState(false)
-   const [isCustom, setIsCustom] = useState(false)
+   const [isOnline, setIsOnline] = useState(false);
+   const [isStorage, setIsStorage] = useState(false);
+   const [isCustom, setIsCustom] = useState(false);
 
    const navigate = useNavigate();
    const location = useLocation();
 
-   let activeStep = parseInt(location.pathname.split('/')[1].replace('step-', ''), 10);
+   let activeStep = parseInt(location.pathname.split("/")[1].replace("step-", ""), 10);
 
    if (location.pathname == "/success") {
-      activeStep = 4
+      activeStep = 4;
    } else if (isNaN(activeStep)) {
-      activeStep = 1
+      activeStep = 1;
    }
 
    useEffect(() => {
       if (activeStep != 1 && location.pathname !== "/success" && isValid.includes(false)) {
-         navigate("/step-1")
+         navigate("/step-1");
       }
-   }, [activeStep, isValid, navigate, location.pathname])
+   }, [activeStep, isValid, navigate, location.pathname]);
 
-   return (<>
-      <main>
-         <div className="side-panel">
-            <div className="side-panel-inner">
-               <LayoutStepList
-                  activeStep={activeStep}
-               />
+   return (
+      <>
+         <main>
+            <div className="side-panel">
+               <div className="side-panel-inner">
+                  <LayoutStepList activeStep={activeStep} />
+               </div>
             </div>
-         </div>
-         <Outlet
-            context={{
-               mail, setMail,
-               name, setName,
-               phone, setPhone,
-               isValid, setIsValid,
+            <Outlet
+               context={{
+                  mail,
+                  setMail,
+                  name,
+                  setName,
+                  phone,
+                  setPhone,
+                  isValid,
+                  setIsValid,
 
-               plan, setPlan,
-               isYearly, setIsYearly,
+                  plan,
+                  setPlan,
+                  isYearly,
+                  setIsYearly,
 
-               isOnline, setIsOnline,
-               isStorage, setIsStorage,
-               isCustom, setIsCustom,
-
-               prices, pricesText, addonPrices
-            }}
-         />
-      </main>
-   </>)
+                  isOnline,
+                  setIsOnline,
+                  isStorage,
+                  setIsStorage,
+                  isCustom,
+                  setIsCustom,
+               }}
+            />
+         </main>
+      </>
+   );
 }
