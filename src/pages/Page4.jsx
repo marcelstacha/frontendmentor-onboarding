@@ -2,7 +2,7 @@ import { useNavigate, useOutletContext } from "react-router-dom";
 import Heading from "../components/Heading";
 import NavigationButtons from "../components/NavigationButtons";
 import useGetPriceString from "../hooks/useGetPriceString";
-import { getPlanPrice } from "../utils/calculateTotal";
+import { getTotal } from "../utils/calculateTotal";
 
 export default function Page4() {
    const { plan, isYearly, isOnline, isStorage, isCustom } = useOutletContext();
@@ -37,16 +37,7 @@ export default function Page4() {
       addons.push("Custom");
    }
 
-   let sum = 0;
-   let serviceCost = getPlanPrice(plan, isYearly);
-   let addonCost = 0;
-
-   for (const item of addons) {
-      let cost = priceString(item, "addon", true);
-      addonCost = addonCost + Number(cost);
-   }
-
-   sum = serviceCost + addonCost;
+   const sum = getTotal(plan, addons, isYearly);
 
    return (
       <>

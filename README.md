@@ -1,101 +1,148 @@
-# Frontend Mentor - Multi-step form
+# Multi-Step Form
 
-![Design preview for the Multi-step form coding challenge](./design/desktop-preview.jpg)
+**Multi-Step Form** ist eine Umsetzung der [Multi-step-form-Challenge von Frontend Mentor](https://www.frontendmentor.io/challenges/multistep-form-YVAnSdqQBJ): ein vierstufiges Anmeldeformular für ein fiktives Gaming-Abo mit Validierung, Planauswahl, Add-ons und Zusammenfassung. Umgesetzt mit React, React Router und reinem CSS nach Design-Vorlage für Desktop und Mobile.
 
-## Welcome! 👋
+![Screenshot des Formulars](public/screenshot.png)
 
-Thanks for checking out this front-end coding challenge.
+---
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+## Funktionsumfang
 
-**To do this challenge, you need a good understanding of HTML, CSS and JavaScript.**
+### 1. Persönliche Daten (`/step-1`)
 
-## The challenge
+- **Validierung pro Feld:** Name, E-Mail-Adresse und Telefonnummer werden beim Absenden geprüft.
+- **Eigene Fehlermeldungen:** Unterscheidung zwischen leerem Feld („This field is required“) und ungültigem Format („Invalid information“).
+- **Regeln:**
+   - Name: Buchstaben inklusive Umlaute, Leerzeichen und Bindestriche, mindestens 2 Zeichen
+   - E-Mail: Prüfung per regulärem Ausdruck
+   - Telefon: 4 bis 15 Ziffern
+- **Fehler verschwinden beim Tippen:** Die Meldung eines Feldes wird zurückgesetzt, sobald es bearbeitet wird.
 
-Your challenge is to build out this multi-step form and get it looking as close to the design as possible.
+### 2. Plan auswählen (`/step-2`)
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+- **Drei Pläne:** Arcade, Advanced und Pro.
+- **Monatlich oder jährlich:** Ein Umschalter ändert alle Preise und blendet beim Jahresabo „2 months free“ ein.
 
-Your users should be able to:
+### 3. Add-ons (`/step-3`)
 
-- Complete each step of the sequence
-- Go back to a previous step to update their selections
-- See a summary of their selections on the final step and confirm their order
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
-- Receive form validation messages if:
-  - A field has been missed
-  - The email address is not formatted correctly
-  - A step is submitted, but no selection has been made
+- **Drei optionale Zusatzleistungen** mit eigenem Checkbox-Design und Preisanzeige passend zur gewählten Abrechnung.
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+### 4. Zusammenfassung (`/step-4`)
 
-## Where to find everything
+- **Übersicht** über Plan, Add-ons und Gesamtpreis.
+- **„Change“** führt direkt zurück zur Planauswahl, alle Eingaben bleiben erhalten.
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### 5. Bestätigung (`/success`)
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- **Abschlussseite** mit Animation. Danach wird das Formular zurückgesetzt.
 
-If you would like the design files (we provide Sketch & Figma versions) to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+### Allgemein
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+- **Navigation zwischen allen Schritten**, ohne dass Eingaben verloren gehen.
+- **Schutz vor übersprungenen Schritten:** Wer Schritt 2 bis 4 direkt über die URL aufruft, ohne Schritt 1 gültig ausgefüllt zu haben, wird zu Schritt 1 weitergeleitet.
+- **Fortschrittsanzeige** in der Seitenleiste (Desktop) bzw. oben (Mobile).
+- **Responsive Design** von 320 px bis Desktop, nach den Design-Vorlagen der Challenge.
+- **Tastaturbedienung:** Alle Elemente sind per Tab erreichbar und haben sichtbare Fokuszustände. Die Pläne sind als Radio-Buttons umgesetzt und lassen sich mit den Pfeiltasten wechseln.
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+---
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+## Technische Umsetzung
 
-## Building your project
+- **Verschachteltes Routing:** Jeder Schritt hat eine eigene Route. Ein gemeinsames Layout hält den Formularzustand und gibt ihn über `useOutletContext` an die einzelnen Schritte weiter.
+- **Preislogik als reine Funktionen:** Plan-, Add-on- und Gesamtpreis werden in `utils/calculateTotal.js` berechnet, getrennt von der Darstellung. Die Preise selbst stehen zentral in `utils/prices.js`.
+- **Unit-Tests mit Jest:** 18 Tests prüfen die Preisberechnung, inklusive Randfällen wie unbekannten Plänen oder fehlender Abrechnungsart.
+- **Barrierefreie Eingabeelemente:** Eigene Optik für Karten, Checkboxen und Umschalter, darunter aber native `input`-Elemente. So bleiben Tastaturbedienung und Screenreader-Unterstützung erhalten.
+- **Prop-Validierung** mit PropTypes.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+---
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+## Tech-Stack
 
-## Deploying your project
+- **Framework:** React
+- **Build-Tool:** Vite
+- **Routing:** React Router
+- **Animationen:** Motion (`motion/react`)
+- **Tests:** Jest mit Babel
+- **Styling:** CSS mit Custom Properties, Flexbox und Media Queries
+- **Deployment:** Netlify
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+---
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+## Projektstruktur
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+```text
+multi-step-form/
+├── assets/fonts/                 # Ubuntu (Regular, Medium, Bold)
+├── design/                       # Design-Vorlagen der Challenge
+├── public/                       # Icons, Hintergründe, Netlify _redirects
+├── src/
+│   ├── components/
+│   │   ├── AddonButton.jsx       # Add-on-Karte mit Checkbox
+│   │   ├── Heading.jsx           # Überschrift und Untertitel eines Schritts
+│   │   ├── InfoInput.jsx         # Eingabefeld mit Label und Fehlermeldung
+│   │   ├── LayoutStep.jsx        # Einzelner Schritt der Fortschrittsanzeige
+│   │   ├── LayoutStepList.jsx    # Fortschrittsanzeige
+│   │   ├── NavigationButtons.jsx # „Go Back“ / „Next Step“ / „Confirm“
+│   │   └── PlanButton.jsx        # Plan-Karte als Radio-Button
+│   ├── hooks/
+│   │   └── useGetPriceString.js  # Formatiert Preise für die Anzeige
+│   ├── pages/
+│   │   ├── Layout.jsx            # Formularzustand und Seitenrahmen
+│   │   ├── Page0.jsx             # Startseite mit Link zur Challenge
+│   │   ├── Page1.jsx – Page4.jsx # Die vier Formularschritte
+│   │   └── Page5.jsx             # Bestätigung
+│   ├── utils/
+│   │   ├── calculateTotal.js     # Preisberechnung
+│   │   ├── calculateTotal.test.js
+│   │   └── prices.js             # Preistabelle
+│   ├── App.jsx                   # Routing
+│   └── main.jsx                  # Einstiegspunkt
+├── index.html
+├── package.json
+└── vite.config.js
+```
 
-## Create a custom `README.md`
+---
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+## Installation & Lokale Entwicklung
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+### Voraussetzungen
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+- Node.js (Version 20 oder neuer)
+- npm
 
-## Submitting your solution
+### Schritte
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
+1. **Abhängigkeiten installieren:**
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+   ```bash
+   npm install
+   ```
 
-## Sharing your solution
+2. **Entwicklungsserver starten:**
 
-There are multiple places you can share your solution:
+   ```bash
+   npm run dev
+   ```
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+   Die Anwendung ist anschließend lokal (sowie im lokalen Netzwerk via `--host`) erreichbar.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+3. **Tests ausführen:**
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+   ```bash
+   npm test
+   ```
 
-## Got feedback for us?
+4. **Produktions-Build erstellen:**
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+   ```bash
+   npm run build
+   ```
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+   Erzeugt das optimierte Bundle im Ordner `dist/`.
 
-**Have fun building!** 🚀
+5. **Code-Qualität prüfen (ESLint):**
+
+   ```bash
+   npm run lint
+   ```

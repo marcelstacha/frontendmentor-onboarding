@@ -1,19 +1,18 @@
-import { PLAN_PRICES } from "../utils/prices"
+import { ADDON_PRICES, PLAN_PRICES } from "./prices";
 
-export function getPlanPrice(service, isYearly) {
+export function getPlanPrice(plan, isYearly) {
+   const prices = PLAN_PRICES[plan];
+   if (!prices) return 0;
+   return isYearly ? prices.yearly : prices.monthly;
+}
 
-   if (service == "Arcade") {
-      return isYearly ? PLAN_PRICES.Arcade.yearly : PLAN_PRICES.Arcade.monthly
-   }
+export function getAddonPrice(addon, isYearly) {
+   const prices = ADDON_PRICES[addon];
+   if (!prices) return 0;
+   return isYearly ? prices.yearly : prices.monthly;
+}
 
-   if (service == "Advanced") {
-      return isYearly ? PLAN_PRICES.Advanced.yearly : PLAN_PRICES.Advanced.monthly
-   }
-
-   if (service == "Pro") {
-      return isYearly ? PLAN_PRICES.Pro.yearly : PLAN_PRICES.Pro.monthly
-   }
-
-   return 0
-
+export function getTotal(plan, addons, isYearly) {
+   const addonSum = addons.reduce((sum, addon) => sum + getAddonPrice(addon, isYearly), 0);
+   return getPlanPrice(plan, isYearly) + addonSum;
 }
