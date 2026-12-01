@@ -8,7 +8,7 @@ export default function Layout() {
    const [mail, setMail] = useState("");
    const [phone, setPhone] = useState("");
    const [name, setName] = useState("");
-   const [isValid, setIsValid] = useState([false, false, false]);
+   const [isValid, setIsValid] = useState({ name: false, mail: false, phone: false });
 
    // 2
    const [plan, setPlan] = useState("Arcade");
@@ -31,7 +31,7 @@ export default function Layout() {
    }
 
    useEffect(() => {
-      if (activeStep != 1 && location.pathname !== "/success" && isValid.includes(false)) {
+      if (activeStep != 1 && location.pathname !== "/success" && Object.values(isValid).includes(false)) {
          navigate("/step-1");
       }
    }, [activeStep, isValid, navigate, location.pathname]);

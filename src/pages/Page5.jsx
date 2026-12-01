@@ -3,22 +3,24 @@ import { useEffect } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 
 export default function Page5() {
-   const { plan, setPlan, setMail, setPhone, setName, isValid, setIsOnline, setIsStorage, setIsCustom, setIsValid } = useOutletContext();
+   const { plan, setPlan, setIsYearly, setMail, setPhone, setName, isValid, setIsOnline, setIsStorage, setIsCustom, setIsValid } =
+      useOutletContext();
    const navigate = useNavigate();
    const selected = plan == "Arcade" || plan == "Advanced" || plan == "Pro";
 
    useEffect(() => {
-      if (!selected || isValid.includes(false)) {
+      if (!selected || Object.values(isValid).includes(false)) {
          navigate("/step-1");
       } else {
          setMail("");
          setPhone("");
          setName("");
          setPlan("Arcade");
+         setIsYearly(false);
          setIsOnline(false);
          setIsStorage(false);
          setIsCustom(false);
-         setIsValid([false, false, false]);
+         setIsValid({ name: false, mail: false, phone: false });
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
    }, []);

@@ -36,10 +36,10 @@ describe("Randfälle Pläne Standardwerte", function () {
       expect(getPlanPrice("Pro", null)).toEqual(PLAN_PRICES.Pro.monthly);
    });
 
-   test("Kein Plan monatlich", function () {
+   test("Kein Plan jährlich", function () {
       expect(getPlanPrice("", true)).toEqual(0);
    });
-   test("Kein Plan jährlich", function () {
+   test("Kein Plan monatlich", function () {
       expect(getPlanPrice("", false)).toEqual(0);
    });
    test("Kein Plan und nicht jährlich oder monatlich", function () {

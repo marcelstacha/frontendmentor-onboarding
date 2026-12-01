@@ -10,12 +10,15 @@
 
 ### 1. Persönliche Daten (`/step-1`)
 
-- **Validierung pro Feld:** Name, E-Mail-Adresse und Telefonnummer werden beim Absenden geprüft.
+- **Filter beim Tippen:** Nicht erlaubte Zeichen landen gar nicht erst im Feld:
+   - Name: nur Buchstaben inklusive Umlaute, Leerzeichen und Bindestriche
+   - E-Mail: keine Leerzeichen und kein „+“
+   - Telefon: nur Ziffern
+- **Validierung beim Absenden:** Name, E-Mail-Adresse und Telefonnummer werden als Ganzes geprüft:
+   - Name: mindestens 2 Zeichen, kein Bindestrich am Anfang oder Ende, keine doppelten Bindestriche oder Leerzeichen
+   - E-Mail: genau ein „@“, davor mindestens ein Zeichen, danach eine Domain mit Punkt (nicht am Anfang oder Ende)
+   - Telefon: 6 bis 15 Ziffern
 - **Eigene Fehlermeldungen:** Unterscheidung zwischen leerem Feld („This field is required“) und ungültigem Format („Invalid information“).
-- **Regeln:**
-   - Name: Buchstaben inklusive Umlaute, Leerzeichen und Bindestriche, mindestens 2 Zeichen
-   - E-Mail: Prüfung per regulärem Ausdruck
-   - Telefon: 4 bis 15 Ziffern
 - **Fehler verschwinden beim Tippen:** Die Meldung eines Feldes wird zurückgesetzt, sobald es bearbeitet wird.
 
 ### 2. Plan auswählen (`/step-2`)
@@ -50,7 +53,8 @@
 
 - **Verschachteltes Routing:** Jeder Schritt hat eine eigene Route. Ein gemeinsames Layout hält den Formularzustand und gibt ihn über `useOutletContext` an die einzelnen Schritte weiter.
 - **Preislogik als reine Funktionen:** Plan-, Add-on- und Gesamtpreis werden in `utils/calculateTotal.js` berechnet, getrennt von der Darstellung. Die Preise selbst stehen zentral in `utils/prices.js`.
-- **Unit-Tests mit Jest:** 18 Tests prüfen die Preisberechnung, inklusive Randfällen wie unbekannten Plänen oder fehlender Abrechnungsart.
+- **Validierung als reine Funktionen:** Name, E-Mail und Telefonnummer werden in `utils/inputValidation.js` geprüft, getrennt von der Darstellung. Der Zeichenfilter beim Tippen sitzt direkt in der Eingabekomponente.
+- **Unit-Tests mit Jest:** 39 Tests prüfen Preisberechnung und Eingabevalidierung, inklusive Randfällen wie unbekannten Plänen, fehlender Abrechnungsart oder den Längengrenzen der Telefonnummer.
 - **Barrierefreie Eingabeelemente:** Eigene Optik für Karten, Checkboxen und Umschalter, darunter aber native `input`-Elemente. So bleiben Tastaturbedienung und Screenreader-Unterstützung erhalten.
 - **Prop-Validierung** mit PropTypes.
 
@@ -79,7 +83,7 @@ multi-step-form/
 │   ├── components/
 │   │   ├── AddonButton.jsx       # Add-on-Karte mit Checkbox
 │   │   ├── Heading.jsx           # Überschrift und Untertitel eines Schritts
-│   │   ├── InfoInput.jsx         # Eingabefeld mit Label und Fehlermeldung
+│   │   ├── InfoInput.jsx         # Eingabefeld mit Label, Zeichenfilter und Fehlermeldung
 │   │   ├── LayoutStep.jsx        # Einzelner Schritt der Fortschrittsanzeige
 │   │   ├── LayoutStepList.jsx    # Fortschrittsanzeige
 │   │   ├── NavigationButtons.jsx # „Go Back“ / „Next Step“ / „Confirm“
@@ -94,6 +98,8 @@ multi-step-form/
 │   ├── utils/
 │   │   ├── calculateTotal.js     # Preisberechnung
 │   │   ├── calculateTotal.test.js
+│   │   ├── inputValidation.js    # Prüfung von Name, E-Mail und Telefon
+│   │   ├── inputValidation.test.js
 │   │   └── prices.js             # Preistabelle
 │   ├── App.jsx                   # Routing
 │   └── main.jsx                  # Einstiegspunkt
