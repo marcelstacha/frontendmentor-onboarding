@@ -306,6 +306,7 @@ label {
    cursor: pointer;
    transition: all 0.25s;
    font-size: 1rem;
+   box-sizing: border-box;
 }
 
 .block-button:hover {
@@ -738,10 +739,6 @@ input:checked + .slider:before {
       left: 0;
    }
 
-   .block input {
-      width: calc(100% - 2rem);
-   }
-
    .side-panel-inner {
       display: flex;
       justify-content: center;
@@ -775,7 +772,7 @@ input:checked + .slider:before {
       justify-content: flex-start;
       gap: 1rem;
       align-items: center;
-      padding: 0.75rem 1rem;
+      padding: 1rem 1rem;
    }
 
    .block-button-row {
@@ -791,6 +788,10 @@ input:checked + .slider:before {
       background-image: url("/bg-sidebar-rotated.svg");
       background-size: cover;
       background-position: center;
+   }
+
+   .confirmation-container {
+      margin: 3rem;
    }
 }
 
@@ -810,5 +811,9 @@ input:checked + .slider:before {
 
    .block-subtext {
       font-size: 0.725rem;
+   }
+
+   .confirmation-container {
+      margin: 5rem 1rem;
    }
 }
