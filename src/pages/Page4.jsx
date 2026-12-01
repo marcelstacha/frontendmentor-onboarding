@@ -25,15 +25,15 @@ export default function Page4() {
    }
 
    if (isOnline) {
-      addonNames.push("Online Service");
+      addonNames.push("Online service");
       addons.push("Online");
    }
    if (isStorage) {
-      addonNames.push("Larger Storage");
+      addonNames.push("Larger storage");
       addons.push("Storage");
    }
    if (isCustom) {
-      addonNames.push("Customizable Profile");
+      addonNames.push("Customizable profile");
       addons.push("Custom");
    }
 
