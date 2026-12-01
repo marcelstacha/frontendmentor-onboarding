@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-export default function Page0() {
+export default function Welcome() {
    return (
       <>
          <div className="page0-container">

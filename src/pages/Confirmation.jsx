@@ -2,7 +2,7 @@ import { motion } from "motion/react";
 import { useEffect } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 
-export default function Page5() {
+export default function Confirmation() {
    const { plan, setPlan, setIsYearly, setMail, setPhone, setName, isValid, setIsOnline, setIsStorage, setIsCustom, setIsValid } =
       useOutletContext();
    const navigate = useNavigate();

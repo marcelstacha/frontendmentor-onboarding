@@ -38,7 +38,7 @@ export default function Page3() {
                   addon="Storage"
                />
                <AddonButton
-                  heading="Customizable Profile"
+                  heading="Customizable profile"
                   text="Custom theme on your profile"
                   handler={customHandler}
                   isChecked={isCustom}

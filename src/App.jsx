@@ -1,21 +1,19 @@
-import './App.css'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import "./App.css";
 
-import Layout from "./pages/Layout"
-import Page0 from './pages/Page0';
-import Page1 from "./pages/Page1"
-import Page2 from "./pages/Page2"
-import Page3 from "./pages/Page3"
-import Page4 from "./pages/Page4"
-import Page5 from "./pages/Page5"
+import Page5 from "./pages/Confirmation";
+import Layout from "./pages/Layout";
+import Page1 from "./pages/Page1";
+import Page2 from "./pages/Page2";
+import Page3 from "./pages/Page3";
+import Page4 from "./pages/Page4";
+import Page0 from "./pages/Welcome";
 
 function App() {
-
    return (
       <>
          <BrowserRouter>
             <Routes>
-
                <Route path="/" element={<Page0 />} />
                <Route path="/welcome" element={<Page0 />} />
 
@@ -28,12 +26,10 @@ function App() {
                </Route>
 
                <Route path="*" element={<Navigate to="/step-1" replace />} />
-
             </Routes>
          </BrowserRouter>
       </>
-   )
-
+   );
 }
 
-export default App
+export default App;
